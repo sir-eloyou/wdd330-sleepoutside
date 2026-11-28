@@ -53,7 +53,22 @@ function productDetailsTemplate(product) {
   productImage.src = product.Image;
   productImage.alt = product.NameWithoutBrand;
 
-  document.getElementById('productPrice').textContent = product.FinalPrice;
+  // show the price, and if the product is on sale show the old price and the discount
+  const priceElement = document.getElementById('productPrice');
+  const finalPrice = product.FinalPrice;
+  const retailPrice = product.SuggestedRetailPrice;
+
+  if (retailPrice > finalPrice) {
+    const discountPercent = Math.round(((retailPrice - finalPrice) / retailPrice) * 100);
+    const savings = (retailPrice - finalPrice).toFixed(2);
+    priceElement.innerHTML = `
+      <span class="product-detail__discount">${discountPercent}% OFF</span>
+      <span class="product-detail__old-price">$${retailPrice.toFixed(2)}</span>
+      <span class="product-detail__new-price">$${finalPrice.toFixed(2)}</span>
+      <span class="product-detail__savings">You save $${savings}</span>`;
+  } else {
+    priceElement.textContent = `$${finalPrice.toFixed(2)}`;
+  }
   document.getElementById('productColor').textContent = product.Colors[0].ColorName;
   document.getElementById('productDesc').innerHTML = product.DescriptionHtmlSimple;
 

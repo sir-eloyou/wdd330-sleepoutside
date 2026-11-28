@@ -230,6 +230,35 @@ button {
   width: 100%;
 }
 
+/* discount on the product detail page */
+.product-detail__discount {
+  display: inline-block;
+  background-color: #d32f2f;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-weight: bold;
+  margin-right: 0.5em;
+}
+
+.product-detail__old-price {
+  text-decoration: line-through;
+  color: gray;
+  margin-right: 0.5em;
+}
+
+.product-detail__new-price {
+  font-weight: bold;
+  color: #d32f2f;
+}
+
+.product-detail__savings {
+  display: block;
+  font-size: var(--small-font);
+  color: var(--secondary-color);
+  margin-top: 0.3em;
+}
+
 /* Start cart list card styles */
 .cart-card {
   display: grid;
